@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<bindings version="3.0" xmlns="https://jakarta.ee/xml/ns/jaxb">
+  <!--
+
+Ce fichier a été généré par Eclipse Implementation of JAXB, v3.0.0 
+Voir https://eclipse-ee4j.github.io/jaxb-ri 
+Toute modification apportée à ce fichier sera perdue lors de la recompilation du schéma source. 
+Généré le : 2025.12.10 à 11:15:59 AM GMT+01:00 
+
+  -->
+  <bindings scd="x-schema::tns" xmlns:tns="http://cityguard.com/soap/zoning">
+    <schemaBindings map="false">
+      <package name="com.cityguard.soap.zoning"/>
+    </schemaBindings>
+    <bindings scd="tns:getZoningRequest">
+      <class ref="com.cityguard.soap.zoning.GetZoningRequest"/>
+    </bindings>
+    <bindings scd="tns:getZoningResponse">
+      <class ref="com.cityguard.soap.zoning.GetZoningResponse"/>
+    </bindings>
+    <bindings scd="~tns:zoningInfo">
+      <class ref="com.cityguard.soap.zoning.ZoningInfo"/>
+    </bindings>
+  </bindings>
+</bindings>
+

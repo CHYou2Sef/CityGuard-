@@ -1,0 +1,253 @@
+{
+    "client": "Thunder Client",
+    "collectionName": "CityGuard Service B - Incident Reporting",
+    "dateExported": "2025-12-10",
+    "version": "1.1",
+    "folders": [
+        {
+            "id": "folder_1",
+            "name": "Incidents CRUD",
+            "containerId": "",
+            "created": "2025-12-10T05:00:00.000Z",
+            "sortNum": 10000
+        },
+        {
+            "id": "folder_2",
+            "name": "Filters & Search",
+            "containerId": "",
+            "created": "2025-12-10T05:00:00.000Z",
+            "sortNum": 20000
+        },
+        {
+            "id": "folder_3",
+            "name": "Statistics",
+            "containerId": "",
+            "created": "2025-12-10T05:00:00.000Z",
+            "sortNum": 30000
+        }
+    ],
+    "requests": [
+        {
+            "id": "req_1",
+            "colId": "collection_1",
+            "containerId": "folder_1",
+            "name": "1. Create Incident - Pothole Tunis",
+            "url": "http://localhost:8082/api/incidents",
+            "method": "POST",
+            "sortNum": 10000,
+            "created": "2025-12-10T05:00:00.000Z",
+            "modified": "2025-12-10T05:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"type\": \"POTHOLE\",\n  \"description\": \"Large pothole on Avenue Habib Bourguiba causing traffic issues\",\n  \"latitude\": 36.8065,\n  \"longitude\": 10.1815,\n  \"address\": \"Avenue Habib Bourguiba\",\n  \"governorate\": \"TUNIS\",\n  \"city\": \"Tunis\",\n  \"district\": \"Centre Ville\",\n  \"reporterName\": \"Ahmed Ben Salah\",\n  \"reporterPhone\": \"+216 20 123 456\",\n  \"reporterEmail\": \"ahmed@email.tn\"\n}",
+                "form": []
+            },
+            "tests": []
+        },
+        {
+            "id": "req_2",
+            "colId": "collection_1",
+            "containerId": "folder_1",
+            "name": "2. Get All Incidents",
+            "url": "http://localhost:8082/api/incidents",
+            "method": "GET",
+            "sortNum": 20000,
+            "created": "2025-12-10T05:00:00.000Z",
+            "modified": "2025-12-10T05:00:00.000Z",
+            "headers": [],
+            "tests": []
+        },
+        {
+            "id": "req_3",
+            "colId": "collection_1",
+            "containerId": "folder_1",
+            "name": "3. Get Incident by ID",
+            "url": "http://localhost:8082/api/incidents/1",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2025-12-10T05:00:00.000Z",
+            "modified": "2025-12-10T05:00:00.000Z",
+            "headers": [],
+            "tests": []
+        },
+        {
+            "id": "req_4",
+            "colId": "collection_1",
+            "containerId": "folder_1",
+            "name": "4. Update Status to IN_PROGRESS",
+            "url": "http://localhost:8082/api/incidents/1/status",
+            "method": "PUT",
+            "sortNum": 40000,
+            "created": "2025-12-10T05:00:00.000Z",
+            "modified": "2025-12-10T05:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"status\": \"IN_PROGRESS\",\n  \"notes\": \"Maintenance team dispatched\"\n}",
+                "form": []
+            },
+            "tests": []
+        },
+        {
+            "id": "req_5",
+            "colId": "collection_1",
+            "containerId": "folder_1",
+            "name": "5. Delete Incident",
+            "url": "http://localhost:8082/api/incidents/999",
+            "method": "DELETE",
+            "sortNum": 50000,
+            "created": "2025-12-10T05:00:00.000Z",
+            "modified": "2025-12-10T05:00:00.000Z",
+            "headers": [],
+            "tests": []
+        },
+        {
+            "id": "req_6",
+            "colId": "collection_1",
+            "containerId": "folder_2",
+            "name": "Filter by Governorate - TUNIS",
+            "url": "http://localhost:8082/api/incidents?governorate=TUNIS",
+            "method": "GET",
+            "sortNum": 60000,
+            "created": "2025-12-10T05:00:00.000Z",
+            "modified": "2025-12-10T05:00:00.000Z",
+            "headers": [],
+            "tests": []
+        },
+        {
+            "id": "req_7",
+            "colId": "collection_1",
+            "containerId": "folder_2",
+            "name": "Filter by City - Sfax",
+            "url": "http://localhost:8082/api/incidents?city=Sfax",
+            "method": "GET",
+            "sortNum": 70000,
+            "created": "2025-12-10T05:00:00.000Z",
+            "modified": "2025-12-10T05:00:00.000Z",
+            "headers": [],
+            "tests": []
+        },
+        {
+            "id": "req_8",
+            "colId": "collection_1",
+            "containerId": "folder_2",
+            "name": "Filter by Type - POTHOLE",
+            "url": "http://localhost:8082/api/incidents?type=POTHOLE",
+            "method": "GET",
+            "sortNum": 80000,
+            "created": "2025-12-10T05:00:00.000Z",
+            "modified": "2025-12-10T05:00:00.000Z",
+            "headers": [],
+            "tests": []
+        },
+        {
+            "id": "req_9",
+            "colId": "collection_1",
+            "containerId": "folder_2",
+            "name": "Filter by Status - REPORTED",
+            "url": "http://localhost:8082/api/incidents?status=REPORTED",
+            "method": "GET",
+            "sortNum": 90000,
+            "created": "2025-12-10T05:00:00.000Z",
+            "modified": "2025-12-10T05:00:00.000Z",
+            "headers": [],
+            "tests": []
+        },
+        {
+            "id": "req_10",
+            "colId": "collection_1",
+            "containerId": "folder_2",
+            "name": "Filter by Priority - URGENT",
+            "url": "http://localhost:8082/api/incidents?priority=URGENT",
+            "method": "GET",
+            "sortNum": 100000,
+            "created": "2025-12-10T05:00:00.000Z",
+            "modified": "2025-12-10T05:00:00.000Z",
+            "headers": [],
+            "tests": []
+        },
+        {
+            "id": "req_11",
+            "colId": "collection_1",
+            "containerId": "folder_2",
+            "name": "Pagination - Page 0, Size 5",
+            "url": "http://localhost:8082/api/incidents?page=0&size=5",
+            "method": "GET",
+            "sortNum": 110000,
+            "created": "2025-12-10T05:00:00.000Z",
+            "modified": "2025-12-10T05:00:00.000Z",
+            "headers": [],
+            "tests": []
+        },
+        {
+            "id": "req_12",
+            "colId": "collection_1",
+            "containerId": "folder_3",
+            "name": "Get Statistics",
+            "url": "http://localhost:8082/api/incidents/stats",
+            "method": "GET",
+            "sortNum": 120000,
+            "created": "2025-12-10T05:00:00.000Z",
+            "modified": "2025-12-10T05:00:00.000Z",
+            "headers": [],
+            "tests": []
+        },
+        {
+            "id": "req_13",
+            "colId": "collection_1",
+            "containerId": "folder_1",
+            "name": "Create Incident - Fire Sousse",
+            "url": "http://localhost:8082/api/incidents",
+            "method": "POST",
+            "sortNum": 130000,
+            "created": "2025-12-10T05:00:00.000Z",
+            "modified": "2025-12-10T05:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"type\": \"FIRE\",\n  \"description\": \"Small fire in commercial building\",\n  \"latitude\": 35.8289,\n  \"longitude\": 10.6412,\n  \"address\": \"Rue de Paris\",\n  \"governorate\": \"SOUSSE\",\n  \"city\": \"Sousse\",\n  \"reporterName\": \"Hichem Bouazizi\",\n  \"reporterPhone\": \"+216 55 678 901\"\n}",
+                "form": []
+            },
+            "tests": []
+        },
+        {
+            "id": "req_14",
+            "colId": "collection_1",
+            "containerId": "folder_1",
+            "name": "Create Incident - Water Leak Sfax",
+            "url": "http://localhost:8082/api/incidents",
+            "method": "POST",
+            "sortNum": 140000,
+            "created": "2025-12-10T05:00:00.000Z",
+            "modified": "2025-12-10T05:00:00.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"type\": \"WATER_LEAK\",\n  \"description\": \"Major water leak affecting residential area\",\n  \"latitude\": 34.7406,\n  \"longitude\": 10.7603,\n  \"address\": \"Avenue Majida Boulila\",\n  \"governorate\": \"SFAX\",\n  \"city\": \"Sfax\",\n  \"reporterName\": \"Salma Hamdi\",\n  \"reporterPhone\": \"+216 25 789 012\",\n  \"reporterEmail\": \"salma@email.tn\"\n}",
+                "form": []
+            },
+            "tests": []
+        }
+    ]
+}

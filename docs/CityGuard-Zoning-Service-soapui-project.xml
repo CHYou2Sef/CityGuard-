@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="b8c5e7f0-9a3b-4e8f-9c1d-2f3e4a5b6c7d" activeEnvironment="Default" name="CityGuard Zoning Service" resourceRoot="" soapui-version="5.7.0" abortOnError="false" runType="SEQUENTIAL"
+    xmlns:con="http://eviware.com/soapui/config">
+
+    <con:settings/>
+
+    <con:interface xsi:type="con:WsdlInterface" id="d1e2f3a4-b5c6-7d8e-9f0a-1b2c3d4e5f6g" wsaVersion="NONE" name="ZoningServiceSoap11" type="wsdl" bindingName="{http://cityguard.com/soap/zoning}ZoningServiceSoap11" soapVersion="1_1" anonymous="optional" definition="http://localhost:8081/ws/zoning.wsdl"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+        <con:settings/>
+        <con:definitionCache type="TEXT" rootPart="http://localhost:8081/ws/zoning.wsdl">
+            <con:part>
+                <con:url>http://localhost:8081/ws/zoning.wsdl</con:url>
+                <con:content><![CDATA[<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:sch="http://cityguard.com/soap/zoning" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://cityguard.com/soap/zoning" targetNamespace="http://cityguard.com/soap/zoning">
+  <wsdl:types>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://cityguard.com/soap/zoning">
+      <xs:element name="getZoningRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="locationId" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="getZoningResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="zoningInfo" type="tns:zoningInfo"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:complexType name="zoningInfo">
+        <xs:sequence>
+          <xs:element name="locationId" type="xs:string"/>
+          <xs:element name="zoneType" type="xs:string"/>
+          <xs:element name="constructionYear" type="xs:int"/>
+          <xs:element name="flammableDbRisk" type="xs:boolean"/>
+          <xs:element name="floodRisk" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="getZoningRequest">
+    <wsdl:part element="tns:getZoningRequest" name="getZoningRequest"/>
+  </wsdl:message>
+  <wsdl:message name="getZoningResponse">
+    <wsdl:part element="tns:getZoningResponse" name="getZoningResponse"/>
+  </wsdl:message>
+  <wsdl:portType name="ZoningService">
+    <wsdl:operation name="getZoning">
+      <wsdl:input message="tns:getZoningRequest" name="getZoningRequest"/>
+      <wsdl:output message="tns:getZoningResponse" name="getZoningResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ZoningServiceSoap11" type="tns:ZoningService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getZoning">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="getZoningRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getZoningResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ZoningServiceService">
+    <wsdl:port binding="tns:ZoningServiceSoap11" name="ZoningServiceSoap11">
+      <soap:address location="http://localhost:8081/ws"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>]]></con:content>
+                <con:type>http://schemas.xmlsoap.org/wsdl/</con:type>
+            </con:part>
+        </con:definitionCache>
+
+        <con:endpoints>
+            <con:endpoint>http://localhost:8081/ws</con:endpoint>
+        </con:endpoints>
+
+        <con:operation id="op1" isOneWay="false" action="" name="getZoning" bindingOperationName="getZoning" type="Request-Response" inputName="getZoningRequest" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+
+            <con:settings/>
+
+            <!-- Test Case 1: Valid Residential Location -->
+            <con:call id="test1" name="Test 1 - Valid Residential">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8081/ws</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:zon="http://cityguard.com/soap/zoning">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <zon:getZoningRequest>
+         <zon:locationId>LOC-001</zon:locationId>
+      </zon:getZoningRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+                <con:credentials>
+                    <con:authType>No Authorization</con:authType>
+                </con:credentials>
+                <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+                <con:jmsPropertyConfig/>
+                <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://cityguard.com/soap/zoning/ZoningService/getZoningRequest"/>
+                <con:wsrmConfig version="1.2"/>
+            </con:call>
+
+            <!-- Test Case 2: Valid Industrial Heavy (High Risk) -->
+            <con:call id="test2" name="Test 2 - Industrial Heavy Risk">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8081/ws</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:zon="http://cityguard.com/soap/zoning">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <zon:getZoningRequest>
+         <zon:locationId>LOC-003</zon:locationId>
+      </zon:getZoningRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+                <con:credentials>
+                    <con:authType>No Authorization</con:authType>
+                </con:credentials>
+                <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+                <con:jmsPropertyConfig/>
+                <con:wsaConfig mustUnderstand="NONE" version="200508"/>
+                <con:wsrmConfig version="1.2"/>
+            </con:call>
+
+            <!-- Test Case 3: Valid Historical Location -->
+            <con:call id="test3" name="Test 3 - Historical Zone">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8081/ws</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:zon="http://cityguard.com/soap/zoning">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <zon:getZoningRequest>
+         <zon:locationId>LOC-005</zon:locationId>
+      </zon:getZoningRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+                <con:credentials>
+                    <con:authType>No Authorization</con:authType>
+                </con:credentials>
+                <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+                <con:jmsPropertyConfig/>
+                <con:wsaConfig mustUnderstand="NONE" version="200508"/>
+                <con:wsrmConfig version="1.2"/>
+            </con:call>
+
+            <!-- Test Case 4: Invalid Location (Not Found) -->
+            <con:call id="test4" name="Test 4 - Location Not Found">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8081/ws</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:zon="http://cityguard.com/soap/zoning">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <zon:getZoningRequest>
+         <zon:locationId>LOC-999</zon:locationId>
+      </zon:getZoningRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+                <con:credentials>
+                    <con:authType>No Authorization</con:authType>
+                </con:credentials>
+                <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+                <con:jmsPropertyConfig/>
+                <con:wsaConfig mustUnderstand="NONE" version="200508"/>
+                <con:wsrmConfig version="1.2"/>
+            </con:call>
+
+            <!-- Test Case 5: All Risks True -->
+            <con:call id="test5" name="Test 5 - All Risks True">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8081/ws</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:zon="http://cityguard.com/soap/zoning">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <zon:getZoningRequest>
+         <zon:locationId>LOC-011</zon:locationId>
+      </zon:getZoningRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+                <con:credentials>
+                    <con:authType>No Authorization</con:authType>
+                </con:credentials>
+                <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+                <con:jmsPropertyConfig/>
+                <con:wsaConfig mustUnderstand="NONE" version="200508"/>
+                <con:wsrmConfig version="1.2"/>
+            </con:call>
+
+            <!-- Test Case 6: Commercial Zone -->
+            <con:call id="test6" name="Test 6 - Commercial Zone">
+                <con:settings/>
+                <con:encoding>UTF-8</con:encoding>
+                <con:endpoint>http://localhost:8081/ws</con:endpoint>
+                <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:zon="http://cityguard.com/soap/zoning">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <zon:getZoningRequest>
+         <zon:locationId>LOC-007</zon:locationId>
+      </zon:getZoningRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+                <con:credentials>
+                    <con:authType>No Authorization</con:authType>
+                </con:credentials>
+                <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+                <con:jmsPropertyConfig/>
+                <con:wsaConfig mustUnderstand="NONE" version="200508"/>
+                <con:wsrmConfig version="1.2"/>
+            </con:call>
+
+        </con:operation>
+    </con:interface>
+
+    <con:properties/>
+    <con:wssContainer/>
+    <con:oAuth2ProfileContainer/>
+    <con:oAuth1ProfileContainer/>
+    <con:sensitiveInformation/>
+</con:soapui-project>

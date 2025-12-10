@@ -1,0 +1,115 @@
+version: '3.8'
+
+services:
+  # Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: cityguard-postgres
+    environment:
+      POSTGRES_DB: cityguard
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: cityguard
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - cityguard-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Service A: Heritage (SOAP)
+  service-a-soap:
+    build:
+      context: ../backend
+      dockerfile: service-soap-heritage/Dockerfile
+    container_name: cityguard-service-a
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/cityguard
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: cityguard
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - cityguard-network
+
+  # Service B: Reporting (REST)
+  service-b-rest:
+    build:
+      context: ../backend
+      dockerfile: service-rest-reporting/Dockerfile
+    container_name: cityguard-service-b
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/cityguard
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: cityguard
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - cityguard-network
+
+  # Service C: Dashboard (GraphQL)
+  service-c-graphql:
+    build:
+      context: ../backend
+      dockerfile: service-graphql-dashboard/Dockerfile
+    container_name: cityguard-service-c
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/cityguard
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: cityguard
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - cityguard-network
+
+  # Service D: Dispatch (gRPC)
+  service-d-grpc:
+    build:
+      context: ../backend
+      dockerfile: service-grpc-dispatch/Dockerfile
+    container_name: cityguard-service-d
+    ports:
+      - "9094:9094"
+    networks:
+      - cityguard-network
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: ../backend
+      dockerfile: api-gateway/Dockerfile
+    container_name: cityguard-gateway
+    ports:
+      - "8888:8888"
+    environment:
+      SERVICE_A_URL: http://service-a-soap:8081
+      SERVICE_B_URL: http://service-b-rest:8082
+      SERVICE_C_URL: http://service-c-graphql:8083
+      SERVICE_D_URL: http://service-d-grpc:9094
+    depends_on:
+      - service-a-soap
+      - service-b-rest
+      - service-c-graphql
+      - service-d-grpc
+    networks:
+      - cityguard-network
+
+networks:
+  cityguard-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

@@ -1,0 +1,187 @@
+### Service B - Incident Reporting API
+### Base URL: http://localhost:8082/api
+
+#####################################
+# CRUD Operations
+#####################################
+
+### 1. Get All Incidents
+GET http://localhost:8082/api/incidents
+
+### 2. Get Incident by ID
+GET http://localhost:8082/api/incidents/1
+
+### 3. Create Incident - Pothole Tunis
+POST http://localhost:8082/api/incidents
+Content-Type: application/json
+
+{
+  "type": "POTHOLE",
+  "description": "Large pothole on Avenue Habib Bourguiba causing traffic issues",
+  "latitude": 36.8065,
+  "longitude": 10.1815,
+  "address": "Avenue Habib Bourguiba",
+  "governorate": "TUNIS",
+  "city": "Tunis",
+  "district": "Centre Ville",
+  "reporterName": "Ahmed Ben Salah",
+  "reporterPhone": "+216 20 123 456",
+  "reporterEmail": "ahmed@email.tn"
+}
+
+### 4. Create Incident - Fire Sousse
+POST http://localhost:8082/api/incidents
+Content-Type: application/json
+
+{
+  "type": "FIRE",
+  "description": "Small fire in commercial building",
+  "latitude": 35.8289,
+  "longitude": 10.6412,
+  "address": "Rue de Paris",
+  "governorate": "SOUSSE",
+  "city": "Sousse",
+  "reporterName": "Hichem Bouazizi",
+  "reporterPhone": "+216 55 678 901"
+}
+
+### 5. Create Incident - Water Leak Sfax
+POST http://localhost:8082/api/incidents
+Content-Type: application/json
+
+{
+  "type": "WATER_LEAK",
+  "description": "Major water leak affecting residential area",
+  "latitude": 34.7406,
+  "longitude": 10.7603,
+  "address": "Avenue Majida Boulila",
+  "governorate": "SFAX",
+  "city": "Sfax",
+  "reporterName": "Salma Hamdi",
+  "reporterPhone": "+216 25 789 012",
+  "reporterEmail": "salma@email.tn"
+}
+
+### 6. Update Status to IN_PROGRESS
+PUT http://localhost:8082/api/incidents/1/status
+Content-Type: application/json
+
+{
+  "status": "IN_PROGRESS",
+  "notes": "Maintenance team dispatched"
+}
+
+### 7. Update Status to RESOLVED
+PUT http://localhost:8082/api/incidents/1/status
+Content-Type: application/json
+
+{
+  "status": "RESOLVED"
+}
+
+### 8. Delete Incident (change ID as needed)
+DELETE http://localhost:8082/api/incidents/999
+
+#####################################
+# Filters & Search
+#####################################
+
+### 9. Filter by Governorate - TUNIS
+GET http://localhost:8082/api/incidents?governorate=TUNIS
+
+### 10. Filter by Governorate - SFAX
+GET http://localhost:8082/api/incidents?governorate=SFAX
+
+### 11. Filter by City - Tunis
+GET http://localhost:8082/api/incidents?city=Tunis
+
+### 12. Filter by City - Sfax
+GET http://localhost:8082/api/incidents?city=Sfax
+
+### 13. Filter by Type - POTHOLE
+GET http://localhost:8082/api/incidents?type=POTHOLE
+
+### 14. Filter by Type - FIRE
+GET http://localhost:8082/api/incidents?type=FIRE
+
+### 15. Filter by Status - REPORTED
+GET http://localhost:8082/api/incidents?status=REPORTED
+
+### 16. Filter by Status - IN_PROGRESS
+GET http://localhost:8082/api/incidents?status=IN_PROGRESS
+
+### 17. Filter by Priority - URGENT
+GET http://localhost:8082/api/incidents?priority=URGENT
+
+### 18. Filter by Priority - HIGH
+GET http://localhost:8082/api/incidents?priority=HIGH
+
+### 19. Combined Filter - TUNIS + REPORTED
+GET http://localhost:8082/api/incidents?governorate=TUNIS&status=REPORTED
+
+### 20. Combined Filter - Sfax + POTHOLE
+GET http://localhost:8082/api/incidents?city=Sfax&type=POTHOLE
+
+#####################################
+# Pagination
+#####################################
+
+### 21. First Page (5 items)
+GET http://localhost:8082/api/incidents?page=0&size=5
+
+### 22. Second Page (5 items)
+GET http://localhost:8082/api/incidents?page=1&size=5
+
+### 23. Sort by Created Date (Descending)
+GET http://localhost:8082/api/incidents?sort=createdAt,desc
+
+### 24. Sort by Priority (Ascending)
+GET http://localhost:8082/api/incidents?sort=priority,asc
+
+#####################################
+# Statistics
+#####################################
+
+### 25. Get Statistics
+GET http://localhost:8082/api/incidents/stats
+
+#####################################
+# Edge Cases & Validation
+#####################################
+
+### 26. Invalid Phone Format (Should Fail)
+POST http://localhost:8082/api/incidents
+Content-Type: application/json
+
+{
+  "type": "POTHOLE",
+  "description": "Test with invalid phone",
+  "latitude": 36.8,
+  "longitude": 10.2,
+  "city": "Tunis",
+  "reporterPhone": "123456789"
+}
+
+### 27. Invalid Coordinates (Should Fail)
+POST http://localhost:8082/api/incidents
+Content-Type: application/json
+
+{
+  "type": "POTHOLE",
+  "description": "Test with invalid coordinates",
+  "latitude": 50.0,
+  "longitude": 10.2,
+  "city": "Tunis",
+  "reporterPhone": "+216 20 123 456"
+}
+
+### 28. Missing Required Fields (Should Fail)
+POST http://localhost:8082/api/incidents
+Content-Type: application/json
+
+{
+  "type": "POTHOLE"
+}
+
+### 29. Get Non-Existent Incident (Should Return 404)
+GET http://localhost:8082/api/incidents/99999

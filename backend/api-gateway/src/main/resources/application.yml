@@ -1,0 +1,61 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: api-gateway
+    
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+      routes:
+        # Service A: Heritage (SOAP)
+        # Usage: http://localhost:8888/soap/ws/zoning.wsdl
+        - id: service-a-soap
+          uri: ${SERVICE_A_URL:http://localhost:8081}
+          predicates:
+            - Path=/soap/**
+          filters:
+            - StripPrefix=1
+
+        # Service B: Reporting (REST)
+        # Usage: http://localhost:8888/rest/api/incidents
+        - id: service-b-rest
+          uri: ${SERVICE_B_URL:http://localhost:8082}
+          predicates:
+            - Path=/rest/**
+          filters:
+            - StripPrefix=1
+
+        # Service C: Dashboard (GraphQL)
+        # Usage: http://localhost:8888/graphql/graphiql
+        - id: service-c-graphql
+          uri: ${SERVICE_C_URL:http://localhost:8083}
+          predicates:
+            - Path=/graphql/**
+          filters:
+            - StripPrefix=1
+
+        # Service D: Dispatch (gRPC)
+        - id: service-d-grpc
+          uri: ${SERVICE_D_URL:http://localhost:9094}
+          predicates:
+            - Path=/grpc/**
+          filters:
+            - StripPrefix=1
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+    org.springframework.http.server.reactive: INFO
+    org.springframework.web.reactive: INFO
+    reactor.netty: INFO

@@ -1,0 +1,205 @@
+# ============================================
+# CityGuard GraphQL Schema – Corrected Version
+# Service C: Dashboard API
+# ============================================
+
+# ============================================
+# TYPES
+# ============================================
+
+type Incident {
+    id: ID!
+    type: IncidentType!
+    description: String!
+    location: Location!
+    status: IncidentStatus!
+
+    # Priority is kept required, but should be auto-calculated
+    priority: Priority!
+
+    reporter: Reporter
+    timestamps: Timestamps!
+}
+
+type Location {
+    latitude: Float!
+    longitude: Float!
+    address: String
+    governorate: Governorate
+    city: String
+    district: String
+
+    # resolver-calculated
+    fullAddress: String
+}
+
+type Reporter {
+    name: String
+    phone: String
+    email: String
+}
+
+type Timestamps {
+    createdAt: String!
+    updatedAt: String!
+    resolvedAt: String
+}
+
+type ZoningInfo {
+    locationId: String!
+    zoneType: String!
+    constructionYear: Int!
+    flammableDbRisk: Boolean!
+    floodRisk: Boolean!
+    riskLevel: RiskLevel!
+}
+
+type DashboardStats {
+    totalIncidents: Int!
+    urgentIncidents: Int!
+    incidentsByStatus: [StatusCount!]!
+    incidentsByGovernorate: [GovernorateCount!]!
+    incidentsByType: [TypeCount!]!
+    recentIncidents: [Incident!]!
+}
+
+type StatusCount {
+    status: IncidentStatus!
+    count: Int!
+}
+
+type GovernorateCount {
+    governorate: Governorate!
+    count: Int!
+}
+
+type TypeCount {
+    type: IncidentType!
+    count: Int!
+}
+
+# ============================================
+# ENUMS
+# ============================================
+
+enum IncidentType {
+    POTHOLE
+    STREET_LIGHTING
+    WATER_LEAK
+    SEWAGE_ISSUE
+    FIRE
+    ACCIDENT
+    VANDALISM
+    ILLEGAL_DUMPING
+    POLLUTION
+    TREE_FALLEN
+    FLOOD
+    GARBAGE_COLLECTION
+    STRAY_ANIMALS
+    NOISE_COMPLAINT
+}
+
+enum IncidentStatus {
+    REPORTED
+    IN_PROGRESS
+    RESOLVED
+    CLOSED
+    REJECTED
+}
+
+enum Priority {
+    URGENT
+    HIGH
+    MEDIUM
+    LOW
+}
+
+# Tunisia has 24 governorates → corrected
+enum Governorate {
+    TUNIS
+    ARIANA
+    BEN_AROUS
+    MANOUBA
+    NABEUL
+    ZAGHOUAN
+    BIZERTE
+
+    BEJA
+    JENDOUBA
+    KEF
+    SILIANA
+
+    KAIROUAN
+    KASSERINE
+    SIDI_BOUZID
+    SOUSSE
+    MONASTIR
+    MAHDIA
+    SFAX
+
+    GABES
+    MEDENINE
+    TATAOUINE
+    GAFSA
+    TOZEUR
+    KEBILI
+}
+
+enum RiskLevel {
+    VERY_HIGH
+    HIGH
+    MEDIUM
+    LOW
+    VERY_LOW
+}
+
+# ============================================
+# QUERIES
+# ============================================
+
+type Query {
+    incidents(
+        governorate: Governorate
+        city: String
+        type: IncidentType
+        status: IncidentStatus
+        priority: Priority
+        limit: Int = 20
+    ): [Incident!]!
+
+    incident(id: ID!): Incident
+    incidentsByGovernorate(governorate: Governorate!): [Incident!]!
+    urgentIncidents: [Incident!]!
+    recentIncidents(hours: Int = 24): [Incident!]!
+    zoningInfo(locationId: String!): ZoningInfo
+    dashboardStats: DashboardStats!
+}
+
+# ============================================
+# MUTATIONS
+# ============================================
+
+type Mutation {
+    createIncident(input: IncidentInput!): Incident!
+    updateIncidentStatus(id: ID!, status: IncidentStatus!): Incident!
+}
+
+# ============================================
+# INPUT TYPES
+# ============================================
+
+input IncidentInput {
+    type: IncidentType!
+    description: String!
+    latitude: Float!
+    longitude: Float!
+    address: String
+    governorate: Governorate
+    city: String
+    district: String
+
+    # Input fields for Reporter mapped in Resolver
+    reporterName: String
+    reporterPhone: String
+    reporterEmail: String
+}

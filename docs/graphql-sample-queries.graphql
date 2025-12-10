@@ -1,0 +1,355 @@
+# ============================================
+# Service C: GraphQL Sample Queries
+# Copy-paste these into GraphiQL
+# ============================================
+
+# ============================================
+# QUERIES (Read Operations)
+# ============================================
+
+### 1. Get All Incidents (Simple)
+query {
+  incidents {
+    id
+    type
+    description
+    status
+    priority
+  }
+}
+
+### 2. Get Incidents with Filters
+query {
+  incidents(governorate: TUNIS, status: REPORTED, limit: 5) {
+    id
+    type
+    description
+    location {
+      city
+      governorate
+      fullAddress
+    }
+    status
+    priority
+    timestamps {
+      createdAt
+    }
+  }
+}
+
+### 3. Get Single Incident by ID
+query {
+  incident(id: "1") {
+    id
+    type
+    description
+    location {
+      latitude
+      longitude
+      city
+      governorate
+    }
+    reporter {
+      name
+      phone
+      email
+    }
+    status
+    priority
+    timestamps {
+      createdAt
+      updatedAt
+      resolvedAt
+    }
+  }
+}
+
+### 4. Get Incidents by Governorate
+query {
+  incidentsByGovernorate(governorate: SFAX) {
+    id
+    type
+    description
+    location {
+      city
+      address
+    }
+    priority
+  }
+}
+
+### 5. Get Urgent Incidents
+query {
+  urgentIncidents {
+    id
+    type
+    description
+    location {
+      city
+      governorate
+    }
+    priority
+    timestamps {
+      createdAt
+    }
+  }
+}
+
+### 6. Get Recent Incidents (24 hours)
+query {
+  recentIncidents(hours: 24) {
+    id
+    type
+    description
+    location {
+      city
+    }
+    timestamps {
+      createdAt
+    }
+  }
+}
+
+### 7. Get Dashboard Statistics
+query {
+  dashboardStats {
+    totalIncidents
+    urgentIncidents
+    incidentsByStatus {
+      status
+      count
+    }
+    incidentsByGovernorate {
+      governorate
+      count
+    }
+    incidentsByType {
+      type
+      count
+    }
+    recentIncidents {
+      id
+      type
+      location {
+        city
+      }
+    }
+  }
+}
+
+### 8. Get Zoning Information
+query {
+  zoningInfo(locationId: "LOC-001") {
+    locationId
+    zoneType
+    constructionYear
+    flammableDbRisk
+    floodRisk
+    riskLevel
+  }
+}
+
+# ============================================
+# MUTATIONS (Write Operations)
+# ============================================
+
+### 9. Create Incident - Pothole
+mutation {
+  createIncident(input: {
+    type: POTHOLE
+    description: "Large pothole on Avenue Habib Bourguiba"
+    latitude: 36.8065
+    longitude: 10.1815
+    address: "Avenue Habib Bourguiba"
+    governorate: TUNIS
+    city: "Tunis"
+    district: "Centre Ville"
+    reporterName: "Ahmed Ben Salah"
+    reporterPhone: "+216 20 123 456"
+    reporterEmail: "ahmed@email.tn"
+  }) {
+    id
+    type
+    description
+    status
+    priority
+    location {
+      city
+      governorate
+    }
+    timestamps {
+      createdAt
+    }
+  }
+}
+
+### 10. Create Incident - Fire
+mutation {
+  createIncident(input: {
+    type: FIRE
+    description: "Small fire in commercial building"
+    latitude: 35.8289
+    longitude: 10.6412
+    address: "Rue de Paris"
+    governorate: SOUSSE
+    city: "Sousse"
+    reporterName: "Hichem Bouazizi"
+    reporterPhone: "+216 55 678 901"
+  }) {
+    id
+    type
+    status
+    priority
+  }
+}
+
+### 11. Update Incident Status to IN_PROGRESS
+mutation {
+  updateIncidentStatus(id: "1", status: IN_PROGRESS) {
+    id
+    status
+    timestamps {
+      updatedAt
+    }
+  }
+}
+
+### 12. Update Incident Status to RESOLVED
+mutation {
+  updateIncidentStatus(id: "1", status: RESOLVED) {
+    id
+    status
+    timestamps {
+      updatedAt
+      resolvedAt
+    }
+  }
+}
+
+# ============================================
+# ADVANCED QUERIES
+# ============================================
+
+### 13. Query with Variables
+query GetIncidentsByCity($city: String!, $limit: Int) {
+  incidents(city: $city, limit: $limit) {
+    id
+    type
+    description
+    location {
+      city
+    }
+  }
+}
+
+# Variables (in GraphiQL variables panel):
+# {
+#   "city": "Tunis",
+#   "limit": 10
+# }
+
+### 14. Named Query - Tunis Dashboard
+query TunisDashboard {
+  tunisIncidents: incidentsByGovernorate(governorate: TUNIS) {
+    id
+    type
+    priority
+  }
+  
+  stats: dashboardStats {
+    totalIncidents
+    urgentIncidents
+  }
+}
+
+### 15. Multiple Governorates with Aliases
+query {
+  tunis: incidentsByGovernorate(governorate: TUNIS) {
+    id
+    type
+  }
+  
+  sfax: incidentsByGovernorate(governorate: SFAX) {
+    id
+    type
+  }
+  
+  sousse: incidentsByGovernorate(governorate: SOUSSE) {
+    id
+    type
+  }
+}
+
+# ============================================
+# TEST SCENARIOS
+# ============================================
+
+### Scenario 1: Create and Retrieve
+# Step 1: Create
+mutation {
+  createIncident(input: {
+    type: WATER_LEAK
+    description: "Test water leak"
+    latitude: 36.8
+    longitude: 10.2
+    city: "Tunis"
+    reporterPhone: "+216 20 999 888"
+  }) {
+    id
+  }
+}
+
+# Step 2: Retrieve (use ID from step 1)
+query {
+  incident(id: "RETURNED_ID") {
+    id
+    type
+    description
+    status
+  }
+}
+
+### Scenario 2: Full Workflow
+# Create → Read → Update → Verify
+
+# 1. Create
+mutation {
+  createIncident(input: {
+    type: STREET_LIGHTING
+    description: "Broken street light"
+    latitude: 36.8125
+    longitude: 10.1789
+    city: "Tunis"
+    reporterPhone: "+216 22 987 654"
+  }) {
+    id
+    status
+  }
+}
+
+# 2. Read
+query {
+  incident(id: "ID") {
+    id
+    status
+  }
+}
+
+# 3. Update
+mutation {
+  updateIncidentStatus(id: "ID", status: IN_PROGRESS) {
+    id
+    status
+  }
+}
+
+# 4. Verify
+query {
+  incident(id: "ID") {
+    id
+    status
+    timestamps {
+      updatedAt
+    }
+  }
+}

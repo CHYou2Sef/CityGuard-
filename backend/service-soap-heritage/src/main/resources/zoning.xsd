@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:tns="http://cityguard.com/soap/zoning" targetNamespace="http://cityguard.com/soap/zoning" elementFormDefault="qualified">
+
+    <!-- Request: Ask for info by location ID (e.g., "LOC-123") -->
+    <xs:element name="getZoningRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="locationId" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Response: Returns detailed technical info -->
+    <xs:element name="getZoningResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="zoningInfo" type="tns:zoningInfo"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Complex Object: The details -->
+    <xs:complexType name="zoningInfo">
+        <xs:sequence>
+            <xs:element name="locationId" type="xs:string"/>
+            <xs:element name="zoneType" type="xs:string"/>
+            <!-- e.g., INDUSTRIAL, RESIDENTIAL -->
+            <xs:element name="constructionYear" type="xs:int"/>
+            <xs:element name="flammableDbRisk" type="xs:boolean"/>
+            <!-- Important for firemen -->
+            <xs:element name="floodRisk" type="xs:boolean"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>
